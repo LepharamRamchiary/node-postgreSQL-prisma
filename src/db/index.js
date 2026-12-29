@@ -5,18 +5,13 @@ dotenv.config();
 
 const { Pool } = pg;
 
-const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-});
+const connectionString = process.env.DATABASE_URL;
 
-// Check database connection
-pool.on("connect", () => {
-  console.log("PostgreSQL client connected!");
-});
+if (!connectionString) {
+  throw new Error("Database configuration missing: set DATABASE_URL.");
+}
+
+const pool = new Pool({ connectionString });
 
 pool.on("error", (error) => {
   console.error("Unexpected PostgreSQL error:", error);
@@ -32,5 +27,3 @@ export const connectDB = async () => {
     process.exit(1);
   }
 };
-
-export default pool;
