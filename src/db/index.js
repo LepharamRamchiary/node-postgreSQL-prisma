@@ -22,4 +22,15 @@ pool.on("error", (error) => {
   console.error("Unexpected PostgreSQL error:", error);
 });
 
+export const connectDB = async () => {
+  try {
+    const client = await pool.connect();
+    console.log("PostgreSQL connected successfully!");
+    client.release();
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    process.exit(1);
+  }
+};
+
 export default pool;

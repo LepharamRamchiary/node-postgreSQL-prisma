@@ -13,24 +13,4 @@ app.get("/", (req, res) => {
   });
 });
 
-// Database connection test
-app.get("/db-test", async (req, res) => {
-  try {
-    const result = await pool.query("SELECT NOW()");
-
-    res.status(200).json({
-      success: true,
-      message: "PostgreSQL connected successfully!",
-      databaseTime: result.rows[0].now,
-    });
-  } catch (error) {
-    console.error("Database connection error:", error.message);
-
-    res.status(500).json({
-      success: false,
-      message: "Database connection failed!",
-    });
-  }
-});
-
 export default app;
